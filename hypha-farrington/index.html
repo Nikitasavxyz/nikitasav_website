@@ -16,14 +16,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
-@font-face { font-family: "NS Meta"; font-weight: 400; font-display: swap; src: url(/fonts/ns-meta-400.ttf) format("truetype"); }
 :root {
   --ink: #161616; --grey: #6b6b6b; --line: #e4e4e4; --bg: #fff;
   --pad: clamp(16px, 4vw, 56px);
   --bar: 52px;
   --f-head: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-text: "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode", Arial, sans-serif;
-  --f-meta: "NS Meta", Helvetica, Arial, sans-serif;
+  --f-meta: var(--f-text);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 16px); }
@@ -44,30 +43,29 @@ img { display: block; max-width: 100%; height: auto; }
 .hero h1 { margin: 0; font: 600 clamp(52px, 13.2vw, 210px)/.86 var(--f-head); letter-spacing: -.055em; text-transform: uppercase; }
 .hero h1 span { display: block; }
 .hero-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; margin-top: clamp(20px, 3vw, 36px);
-  font: 400 13px/1.5 var(--f-meta); color: var(--grey); text-transform: uppercase; letter-spacing: .04em; }
+  font: 400 14px/1.5 var(--f-text); color: var(--grey); }
 .strip { display: flex; gap: 8px; margin: clamp(32px, 6vw, 72px) 0 0; }
 .strip figure { margin: 0; flex: var(--ar) 1 0; min-width: 0; overflow: hidden; background: #f2f2f2; }
 .strip img { width: 100%; aspect-ratio: var(--ar); object-fit: cover; cursor: zoom-in; }
 
 /* Sections */
 .sec { padding: 0 var(--pad); }
-.sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: clamp(64px, 10vw, 140px) 0 18px; border-bottom: 1px solid var(--ink); }
+.sec-h { padding: clamp(96px, 14vw, 200px) 0 18px; border-bottom: 1px solid var(--ink); }
 .sec-h h2 { margin: 0; font: 600 clamp(28px, 4.4vw, 64px)/1 var(--f-head); letter-spacing: -.04em; }
 .sec-h span { font: 400 13px/1 var(--f-meta); color: var(--grey); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
 
 /* Name index */
-.index { list-style: none; margin: 0 0 clamp(56px, 8vw, 120px); padding: 22px 0 0; columns: 4 200px; column-gap: 32px; font: 400 15px/1.9 var(--f-text); }
+.index { list-style: none; margin: 0 0 clamp(80px, 11vw, 160px); padding: 22px 0 0; columns: 4 200px; column-gap: 32px; font: 400 15px/1.9 var(--f-text); }
 .index li { break-inside: avoid; }
 .index a { text-decoration: none; }
 .index a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Entries */
-.entry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 24px clamp(24px, 4vw, 64px); padding: 28px 0 clamp(40px, 6vw, 80px); border-bottom: 1px solid var(--line); }
-.entry:last-child { border-bottom: 0; }
+.entry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 24px clamp(24px, 4vw, 64px); padding: 0 0 clamp(72px, 10vw, 140px); }
 .entry-h { align-self: start; position: sticky; top: calc(var(--bar) + 20px); }
 .num { display: block; margin-bottom: 10px; font: 400 12px/1 var(--f-meta); color: var(--grey); letter-spacing: .06em; }
 .entry h3 { margin: 0; font: 500 clamp(22px, 2.3vw, 34px)/1.08 var(--f-head); letter-spacing: -.03em; }
-.entry-h p { margin: 14px 0 0; max-width: 34ch; font: 400 15px/1.5 var(--f-text); color: #3a3a3a; }
+.entry-h p { margin: 16px 0 0; max-width: 34ch; font: 400 15px/1.5 var(--f-text); color: #3a3a3a; }
 .pics { display: flex; gap: 12px; align-items: flex-start; max-width: calc(var(--sum, 1.5) * 78vh); }
 .pics figure { margin: 0; flex: calc(var(--ar) * 100) 1 0; min-width: 0; }
 .pics img { width: 100%; aspect-ratio: var(--ar); object-fit: cover; background: #f2f2f2; cursor: zoom-in; }
@@ -95,9 +93,8 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
 @media (max-width: 800px) {
   .bar nav { gap: 16px; }
   .bar .short { display: inline; } .bar .long { display: none; }
-  .strip figure:nth-child(n+4) { display: none; }
   .index { columns: 2; column-gap: 16px; font-size: 14px; }
-  .entry { grid-template-columns: 1fr; padding-top: 22px; }
+  .entry { grid-template-columns: 1fr; padding-bottom: 64px; }
   .entry-h { position: static; }
   .entry-h p { max-width: none; }
   .pics { flex-direction: column; max-width: none; }
@@ -120,18 +117,10 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
 <section class="hero">
   <h1><span>Hypha</span><span>Farrington</span></h1>
   <div class="hero-meta"><span>Artist collective</span><span>18 artists &middot; 10 workshops &amp; performances</span></div>
-  <div class="strip">
-    <figure style="--ar:0.8000"><img src="img/allievi-1-800.jpg" width="800" height="1000" alt="Margherita Allievi" data-full="img/allievi-1-2000.jpg" fetchpriority="high" decoding="async"></figure>
-    <figure style="--ar:1.7937"><img src="img/ev-drill-2-800.jpg" width="800" height="446" alt="Drill (on the parade ground)" data-full="img/ev-drill-2-2000.jpg" fetchpriority="high" decoding="async"></figure>
-    <figure style="--ar:0.9988"><img src="img/drabot-2-800.jpg" width="800" height="801" alt="Monika Drabot — Light" data-full="img/drabot-2-2000.jpg" fetchpriority="high" decoding="async"></figure>
-    <figure style="--ar:1.5009"><img src="img/hadari-1-800.jpg" width="800" height="533" alt="Jonathan Hadari" data-full="img/hadari-1-2000.jpg" fetchpriority="high" decoding="async"></figure>
-    <figure style="--ar:1.5009"><img src="img/ev-va-late-800.jpg" width="800" height="533" alt="V&amp;A Late" data-full="img/ev-va-late-2000.jpg" fetchpriority="high" decoding="async"></figure>
-    <figure style="--ar:1.0944"><img src="img/wu-2-800.jpg" width="800" height="731" alt="Minghao Wu" data-full="img/wu-2-2000.jpg" fetchpriority="high" decoding="async"></figure>
-  </div>
 </section>
 
 <section class="sec" id="artists" aria-labelledby="artists-h">
-  <div class="sec-h"><h2 id="artists-h">Artists</h2><span>18</span></div>
+  <div class="sec-h"><h2 id="artists-h">Artists</h2></div>
   <ul class="index">
 <li><a href="#margherita-allievi">Margherita Allievi</a></li>
 <li><a href="#hadas-auerbach">Hadas Auerbach</a></li>
@@ -154,7 +143,6 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
   </ul>
   <article class="entry" id="margherita-allievi">
     <header class="entry-h">
-      <span class="num">01</span>
       <h3>Margherita Allievi</h3>
       <p>Photographer working across fine art and fashion, using visual storytelling and dreamlike portraits to interrogate contemporary identity and the roles we play.</p>
     </header>
@@ -164,7 +152,6 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
   </article>
   <article class="entry" id="hadas-auerbach">
     <header class="entry-h">
-      <span class="num">02</span>
       <h3>Hadas Auerbach</h3>
       <p>Painter whose hybrid figures explore dominance, obeisance and how power moves through nature and culture.</p>
     </header>
@@ -174,37 +161,33 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
   </article>
   <article class="entry" id="shir-daniel">
     <header class="entry-h">
-      <span class="num">03</span>
       <h3>Shir Daniel</h3>
     </header>
     <div class="pics pics-empty" aria-hidden="true"></div>
   </article>
   <article class="entry" id="monika-drabot">
     <header class="entry-h">
-      <span class="num">04</span>
       <h3>Monika Drabot</h3>
       <p>Artist making interactive installations from everyday commodities, such as sugar, its price and politics.</p>
     </header>
     <div class="pics" style="--sum:3.492">
-      <figure style="--ar:1.4981"><img src="img/drabot-1-800.jpg" srcset="img/drabot-1-800.jpg 800w, img/drabot-1-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="534" alt="Monika Drabot — Ripple" data-full="img/drabot-1-2000.jpg" loading="lazy" decoding="async"><figcaption>Ripple</figcaption></figure>
-      <figure style="--ar:0.9988"><img src="img/drabot-2-800.jpg" srcset="img/drabot-2-800.jpg 800w, img/drabot-2-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="801" alt="Monika Drabot — Light" data-full="img/drabot-2-2000.jpg" loading="lazy" decoding="async"><figcaption>Light</figcaption></figure>
-      <figure style="--ar:0.9950"><img src="img/drabot-3-800.jpg" srcset="img/drabot-3-800.jpg 800w, img/drabot-3-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="804" alt="Monika Drabot — Light" data-full="img/drabot-3-2000.jpg" loading="lazy" decoding="async"><figcaption>Light</figcaption></figure>
+      <figure style="--ar:1.4981"><img src="img/drabot-1-800.jpg" srcset="img/drabot-1-800.jpg 800w, img/drabot-1-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="534" alt="Monika Drabot — Ripple" data-full="img/drabot-1-2000.jpg" loading="lazy" decoding="async"></figure>
+      <figure style="--ar:0.9988"><img src="img/drabot-2-800.jpg" srcset="img/drabot-2-800.jpg 800w, img/drabot-2-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="801" alt="Monika Drabot — Light" data-full="img/drabot-2-2000.jpg" loading="lazy" decoding="async"></figure>
+      <figure style="--ar:0.9950"><img src="img/drabot-3-800.jpg" srcset="img/drabot-3-800.jpg 800w, img/drabot-3-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="804" alt="Monika Drabot — Light" data-full="img/drabot-3-2000.jpg" loading="lazy" decoding="async"></figure>
     </div>
   </article>
   <article class="entry" id="eric-fei">
     <header class="entry-h">
-      <span class="num">05</span>
       <h3>Eric Fei</h3>
       <p>Multidisciplinary artist using fictional roles and humour to explore diasporic identity and belonging.</p>
     </header>
     <div class="pics" style="--sum:3.002">
-      <figure style="--ar:1.5009"><img src="img/fei-1-800.jpg" srcset="img/fei-1-800.jpg 800w, img/fei-1-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="533" alt="Eric Fei — Interstella, 2026" data-full="img/fei-1-2000.jpg" loading="lazy" decoding="async"><figcaption>Interstella, 2026</figcaption></figure>
-      <figure style="--ar:1.5009"><img src="img/fei-2-800.jpg" srcset="img/fei-2-800.jpg 800w, img/fei-2-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="533" alt="Eric Fei — John, 2025" data-full="img/fei-2-2000.jpg" loading="lazy" decoding="async"><figcaption>John, 2025</figcaption></figure>
+      <figure style="--ar:1.5009"><img src="img/fei-1-800.jpg" srcset="img/fei-1-800.jpg 800w, img/fei-1-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="533" alt="Eric Fei — Interstella, 2026" data-full="img/fei-1-2000.jpg" loading="lazy" decoding="async"></figure>
+      <figure style="--ar:1.5009"><img src="img/fei-2-800.jpg" srcset="img/fei-2-800.jpg 800w, img/fei-2-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="533" alt="Eric Fei — John, 2025" data-full="img/fei-2-2000.jpg" loading="lazy" decoding="async"></figure>
     </div>
   </article>
   <article class="entry" id="jonathan-hadari">
     <header class="entry-h">
-      <span class="num">06</span>
       <h3>Jonathan Hadari</h3>
       <p>Artist working across sculpture, performance, installation and moving image, using assemblage, drag and camp to explore queerness.</p>
     </header>
@@ -215,7 +198,6 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
   </article>
   <article class="entry" id="tif-harvey">
     <header class="entry-h">
-      <span class="num">07</span>
       <h3>Tif Harvey</h3>
       <p>Zine maker and founder of Zinebox London, running zine-making workshops across the UK.</p>
     </header>
@@ -225,7 +207,6 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
   </article>
   <article class="entry" id="sarah-hopper">
     <header class="entry-h">
-      <span class="num">08</span>
       <h3>Sarah Hopper</h3>
       <p>Multidisciplinary artist making modular, reconfigurable works shaped by memory, dream and the unspoken.</p>
     </header>
@@ -236,7 +217,6 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
   </article>
   <article class="entry" id="danni-miles">
     <header class="entry-h">
-      <span class="num">09</span>
       <h3>Danni Miles</h3>
       <p>Artist and educator, founder of Swan Club, a free grassroots art club running low-waste making workshops.</p>
     </header>
@@ -246,7 +226,6 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
   </article>
   <article class="entry" id="netta-rabinovitch">
     <header class="entry-h">
-      <span class="num">10</span>
       <h3>Netta Rabinovitch</h3>
     </header>
     <div class="pics" style="--sum:2.887">
@@ -256,38 +235,34 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
   </article>
   <article class="entry" id="thomas-reading">
     <header class="entry-h">
-      <span class="num">11</span>
       <h3>Thomas Reading</h3>
       <p>Sculptor using science fiction and deep history to imagine language before modern English.</p>
     </header>
     <div class="pics" style="--sum:0.707">
-      <figure style="--ar:0.7067"><img src="img/reading-1-800.jpg" srcset="img/reading-1-800.jpg 800w, img/reading-1-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="1132" alt="Thomas Reading — Frog" data-full="img/reading-1-2000.jpg" loading="lazy" decoding="async"><figcaption>Frog</figcaption></figure>
+      <figure style="--ar:0.7067"><img src="img/reading-1-800.jpg" srcset="img/reading-1-800.jpg 800w, img/reading-1-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="1132" alt="Thomas Reading — Frog" data-full="img/reading-1-2000.jpg" loading="lazy" decoding="async"></figure>
     </div>
   </article>
   <article class="entry" id="nikita-savostyanov">
     <header class="entry-h">
-      <span class="num">12</span>
       <h3>Nikita Savostyanov</h3>
       <p>Sculptor creating “physical renders” that combine digital fabrication with analogue processes.</p>
     </header>
     <div class="pics" style="--sum:2.754">
-      <figure style="--ar:1.0840"><img src="img/savostyanov-1-800.jpg" srcset="img/savostyanov-1-800.jpg 800w, img/savostyanov-1-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="738" alt="Nikita Savostyanov — City Patch, 2025" data-full="img/savostyanov-1-2000.jpg" loading="lazy" decoding="async"><figcaption>City Patch, 2025</figcaption></figure>
-      <figure style="--ar:1.6701"><img src="img/savostyanov-2-800.jpg" srcset="img/savostyanov-2-800.jpg 800w, img/savostyanov-2-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="479" alt="Nikita Savostyanov — The Real Ting – The Dancer, 2026" data-full="img/savostyanov-2-2000.jpg" loading="lazy" decoding="async"><figcaption>The Real Ting – The Dancer, 2026</figcaption></figure>
+      <figure style="--ar:1.0840"><img src="img/savostyanov-1-800.jpg" srcset="img/savostyanov-1-800.jpg 800w, img/savostyanov-1-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="738" alt="Nikita Savostyanov — City Patch, 2025" data-full="img/savostyanov-1-2000.jpg" loading="lazy" decoding="async"></figure>
+      <figure style="--ar:1.6701"><img src="img/savostyanov-2-800.jpg" srcset="img/savostyanov-2-800.jpg 800w, img/savostyanov-2-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="479" alt="Nikita Savostyanov — The Real Ting – The Dancer, 2026" data-full="img/savostyanov-2-2000.jpg" loading="lazy" decoding="async"></figure>
     </div>
   </article>
   <article class="entry" id="lydia-seaman">
     <header class="entry-h">
-      <span class="num">13</span>
       <h3>Lydia Seaman</h3>
       <p>Artist working across drawing, sculpture and textiles, exploring contact, distance and the lives carried by ordinary materials.</p>
     </header>
     <div class="pics" style="--sum:1.507">
-      <figure style="--ar:1.5066"><img src="img/seaman-1-800.jpg" srcset="img/seaman-1-800.jpg 800w, img/seaman-1-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="531" alt="Lydia Seaman — Shattered &amp; Spikes" data-full="img/seaman-1-2000.jpg" loading="lazy" decoding="async"><figcaption>Shattered &amp; Spikes</figcaption></figure>
+      <figure style="--ar:1.5066"><img src="img/seaman-1-800.jpg" srcset="img/seaman-1-800.jpg 800w, img/seaman-1-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="531" alt="Lydia Seaman — Shattered &amp; Spikes" data-full="img/seaman-1-2000.jpg" loading="lazy" decoding="async"></figure>
     </div>
   </article>
   <article class="entry" id="dror-shohet">
     <header class="entry-h">
-      <span class="num">14</span>
       <h3>Dror Shohet</h3>
       <p>Filmmaker, moving-image artist and writer exploring political and ecological conflict, extraction and non-human hierarchies.</p>
     </header>
@@ -298,28 +273,25 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
   </article>
   <article class="entry" id="carter-tam">
     <header class="entry-h">
-      <span class="num">15</span>
       <h3>Carter Tam</h3>
       <p>Artist using fashion and craft to encourage voice and individuality.</p>
     </header>
     <div class="pics" style="--sum:2.146">
       <figure style="--ar:1.3333"><img src="img/tam-1-800.jpg" srcset="img/tam-1-800.jpg 800w, img/tam-1-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="600" alt="Carter Tam" data-full="img/tam-1-2000.jpg" loading="lazy" decoding="async"></figure>
-      <figure style="--ar:0.8130"><img src="img/tam-2-800.jpg" srcset="img/tam-2-800.jpg 800w, img/tam-2-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="984" alt="Carter Tam — Porcelain ceramic" data-full="img/tam-2-2000.jpg" loading="lazy" decoding="async"><figcaption>Porcelain ceramic</figcaption></figure>
+      <figure style="--ar:0.8130"><img src="img/tam-2-800.jpg" srcset="img/tam-2-800.jpg 800w, img/tam-2-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="984" alt="Carter Tam — Porcelain ceramic" data-full="img/tam-2-2000.jpg" loading="lazy" decoding="async"></figure>
     </div>
   </article>
   <article class="entry" id="dan-rhys-wakefield">
     <header class="entry-h">
-      <span class="num">16</span>
       <h3>Dan Rhys Wakefield</h3>
       <p>Artist and architect working with voice as language and spatial practice.</p>
     </header>
     <div class="pics" style="--sum:1.000">
-      <figure style="--ar:1.0000"><img src="img/wakefield-1.gif" width="800" height="800" alt="Dan Rhys Wakefield — 20 Tides, 2026" data-full="img/wakefield-1.gif" loading="lazy" decoding="async"><figcaption>20 Tides, 2026</figcaption></figure>
+      <figure style="--ar:1.0000"><img src="img/wakefield-1.gif" width="800" height="800" alt="Dan Rhys Wakefield — 20 Tides, 2026" data-full="img/wakefield-1.gif" loading="lazy" decoding="async"></figure>
     </div>
   </article>
   <article class="entry" id="minghao-wu">
     <header class="entry-h">
-      <span class="num">17</span>
       <h3>Minghao Wu</h3>
       <p>Artist drawing on folklore, queer ecology and parafiction to treat queerness as adaptivity.</p>
     </header>
@@ -330,21 +302,19 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
   </article>
   <article class="entry" id="bunga-yuridespita">
     <header class="entry-h">
-      <span class="num">18</span>
       <h3>Bunga Yuridespita</h3>
       <p>Artist exploring architecture as a living entity, questioning how space, sound and migration shape identity, memory and a sense of home.</p>
     </header>
     <div class="pics" style="--sum:0.826">
-      <figure style="--ar:0.8264"><img src="img/yuridespita-1-800.jpg" srcset="img/yuridespita-1-800.jpg 800w, img/yuridespita-1-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="968" alt="Bunga Yuridespita — Did you see that?" data-full="img/yuridespita-1-2000.jpg" loading="lazy" decoding="async"><figcaption>Did you see that?</figcaption></figure>
+      <figure style="--ar:0.8264"><img src="img/yuridespita-1-800.jpg" srcset="img/yuridespita-1-800.jpg 800w, img/yuridespita-1-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="968" alt="Bunga Yuridespita — Did you see that?" data-full="img/yuridespita-1-2000.jpg" loading="lazy" decoding="async"></figure>
     </div>
   </article>
 </section>
 
 <section class="sec" id="workshops" aria-labelledby="workshops-h">
-  <div class="sec-h"><h2 id="workshops-h">Workshops &amp; Performance</h2><span>10</span></div>
+  <div class="sec-h"><h2 id="workshops-h">Workshops &amp; Performance</h2></div>
   <article class="entry" id="drill-on-the-parade-ground">
     <header class="entry-h">
-      <span class="num">A</span>
       <h3>Drill (on the parade ground)</h3>
       <p>Movement workshop led by Sarah Hopper</p>
     </header>
@@ -356,7 +326,6 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
   </article>
   <article class="entry" id="negation">
     <header class="entry-h">
-      <span class="num">B</span>
       <h3>Negation</h3>
       <p>Vocal workshop led by Sarah Hopper</p>
     </header>
@@ -366,7 +335,6 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
   </article>
   <article class="entry" id="rearticulate-re-articulate-art-education">
     <header class="entry-h">
-      <span class="num">C</span>
       <h3>reARTiculate (Re-articulate Art Education)</h3>
       <p>Dorodango workshop led by Sarah Hopper, Lydia Seaman and Bunga Yuridespita</p>
     </header>
@@ -376,7 +344,6 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
   </article>
   <article class="entry" id="rosette-making-workshop">
     <header class="entry-h">
-      <span class="num">D</span>
       <h3>Rosette-making workshop</h3>
       <p>Led by Carter Tam at Hypha South Bank</p>
     </header>
@@ -386,7 +353,6 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
   </article>
   <article class="entry" id="v-a-late">
     <header class="entry-h">
-      <span class="num">E</span>
       <h3>V&amp;A Late</h3>
       <p>Performance by Carter Tam in collaboration with Riposte.london</p>
     </header>
@@ -396,7 +362,6 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
   </article>
   <article class="entry" id="swan-club">
     <header class="entry-h">
-      <span class="num">F</span>
       <h3>Swan Club</h3>
       <p>Founded and led by Danni Miles</p>
     </header>
@@ -406,17 +371,15 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
   </article>
   <article class="entry" id="tidal-chorus">
     <header class="entry-h">
-      <span class="num">G</span>
       <h3>Tidal Chorus</h3>
       <p>Choir led by Dan Rhys Wakefield</p>
     </header>
     <div class="pics" style="--sum:0.663">
-      <figure style="--ar:0.6628"><img src="img/ev-tidal-chorus-800.jpg" srcset="img/ev-tidal-chorus-800.jpg 800w, img/ev-tidal-chorus-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="1207" alt="Tidal Chorus — A level, alarm, a lament, Chorus Walk, 2025" data-full="img/ev-tidal-chorus-2000.jpg" loading="lazy" decoding="async"><figcaption>A level, alarm, a lament, Chorus Walk, 2025</figcaption></figure>
+      <figure style="--ar:0.6628"><img src="img/ev-tidal-chorus-800.jpg" srcset="img/ev-tidal-chorus-800.jpg 800w, img/ev-tidal-chorus-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="1207" alt="Tidal Chorus — A level, alarm, a lament, Chorus Walk, 2025" data-full="img/ev-tidal-chorus-2000.jpg" loading="lazy" decoding="async"></figure>
     </div>
   </article>
   <article class="entry" id="zine-box">
     <header class="entry-h">
-      <span class="num">H</span>
       <h3>Zine Box</h3>
       <p>Zine-making workshop at Outhouse Gallery and Hypha Gallery</p>
     </header>
@@ -427,7 +390,6 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
   </article>
   <article class="entry" id="past-and-present">
     <header class="entry-h">
-      <span class="num">I</span>
       <h3>Past and Present</h3>
       <p>Performance by Bunga Yuridespita</p>
     </header>
@@ -437,7 +399,6 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
   </article>
   <article class="entry" id="did-you-see-that">
     <header class="entry-h">
-      <span class="num">J</span>
       <h3>Did you see that?</h3>
       <p>A film by Bunga Yuridespita and Matthew Oaten</p>
     </header>
@@ -459,7 +420,7 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
 </div>
 <script>
 (function () {
-  var imgs = [].slice.call(document.querySelectorAll('.pics img, .strip img'));
+  var imgs = [].slice.call(document.querySelectorAll('.pics img'));
   var lb = document.querySelector('.lb'), big = lb.querySelector('img'), cap = lb.querySelector('.lb-cap'), cur = -1;
   function show(i) {
     cur = (i + imgs.length) % imgs.length;
