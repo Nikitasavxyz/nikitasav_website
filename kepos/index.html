@@ -3,26 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hypha Farrington</title>
-<meta name="description" content="Hypha Farrington: 18 artists working across sculpture, painting, photography, film, performance, textiles and zines, with workshops and performances.">
-<meta property="og:title" content="Hypha Farrington">
+<title>Kēpos</title>
+<meta name="description" content="Kēpos: 18 artists working across sculpture, painting, photography, film, performance, textiles and zines, with workshops and performances.">
+<meta property="og:title" content="Kēpos">
 <meta property="og:description" content="18 artists, workshops and performances.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://nikitasav.com/hypha-farrington/img/ev-drill-2-2000.jpg">
+<meta property="og:image" content="https://nikitasav.com/kepos/img/ev-drill-2-2000.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://nikitasav.com/hypha-farrington/">
+<link rel="canonical" href="https://nikitasav.com/kepos/">
 <link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
+@font-face { font-family: "NS Meta"; font-weight: 400; font-display: swap; src: url(/fonts/ns-meta-400.ttf) format("truetype"); }
 :root {
   --ink: #161616; --grey: #6b6b6b; --line: #e4e4e4; --bg: #fff;
   --pad: clamp(16px, 4vw, 56px);
   --bar: 52px;
   --f-head: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-text: "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode", Arial, sans-serif;
-  --f-meta: var(--f-text);
+  --f-meta: "NS Meta", Helvetica, Arial, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 16px); }
@@ -40,10 +41,11 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* Hero */
 .hero { padding: calc(var(--bar) + clamp(40px, 9vw, 120px)) var(--pad) 0; }
-.hero h1 { margin: 0; font: 600 clamp(52px, 13.2vw, 210px)/.86 var(--f-head); letter-spacing: -.055em; text-transform: uppercase; }
+/* the name runs the full width between the page margins: in Inter 600 "KĒPOS" is 3.10 font sizes wide */
+.hero h1 { margin: 0 0 0 -.03em; font: 600 calc((100vw - 2 * var(--pad)) / 3.13)/.9 var(--f-head); letter-spacing: -.055em; text-transform: uppercase; white-space: nowrap; }
 .hero h1 span { display: block; }
 .hero-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; margin-top: clamp(20px, 3vw, 36px);
-  font: 400 14px/1.5 var(--f-text); color: var(--grey); }
+  font: 400 13px/1.5 var(--f-meta); color: var(--grey); text-transform: uppercase; letter-spacing: .04em; }
 .strip { display: flex; gap: 8px; margin: clamp(32px, 6vw, 72px) 0 0; }
 .strip figure { margin: 0; flex: var(--ar) 1 0; min-width: 0; overflow: hidden; background: #f2f2f2; }
 .strip img { width: 100%; aspect-ratio: var(--ar); object-fit: cover; cursor: zoom-in; }
@@ -61,12 +63,15 @@ img { display: block; max-width: 100%; height: auto; }
 .index a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Entries */
-.entry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 24px clamp(24px, 4vw, 64px); padding: 0 0 clamp(72px, 10vw, 140px); }
+.entry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 24px clamp(24px, 4vw, 64px); padding: clamp(60px, 8vw, 120px) 0; border-bottom: 1px solid var(--line); }
+.entry:last-child { border-bottom: 0; }
+.index + .entry { padding-top: 0; }
+.sec-h + .entry { padding-top: 28px; }
 .entry-h { align-self: start; position: sticky; top: calc(var(--bar) + 20px); }
 .num { display: block; margin-bottom: 10px; font: 400 12px/1 var(--f-meta); color: var(--grey); letter-spacing: .06em; }
 .entry h3 { margin: 0; font: 500 clamp(22px, 2.3vw, 34px)/1.08 var(--f-head); letter-spacing: -.03em; }
 .entry-h p { margin: 16px 0 0; max-width: 34ch; font: 400 15px/1.5 var(--f-text); color: #3a3a3a; }
-.pics { display: flex; gap: 12px; align-items: flex-start; max-width: calc(var(--sum, 1.5) * 78vh); }
+.pics { display: flex; gap: 12px; align-items: flex-start; max-width: calc(var(--sum, 1.5) * 62vh); } /* row height at most 62% of the window */
 .pics figure { margin: 0; flex: calc(var(--ar) * 100) 1 0; min-width: 0; }
 .pics img { width: 100%; aspect-ratio: var(--ar); object-fit: cover; background: #f2f2f2; cursor: zoom-in; }
 figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--grey); }
@@ -94,9 +99,10 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
   .bar nav { gap: 16px; }
   .bar .short { display: inline; } .bar .long { display: none; }
   .index { columns: 2; column-gap: 16px; font-size: 14px; }
-  .entry { grid-template-columns: 1fr; padding-bottom: 64px; }
+  .entry { grid-template-columns: 1fr; padding: 48px 0; }
   .entry-h { position: static; }
   .entry-h p { max-width: none; }
+  .strip figure:nth-child(n+4) { display: none; }
   .pics { flex-direction: column; max-width: none; }
   .pics figure { flex: none; width: 100%; }
   .pics-empty { display: none; }
@@ -109,14 +115,22 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
 </head>
 <body>
 <header class="bar">
-  <a href="#top">Hypha Farrington</a>
+  <a href="#top">Kēpos</a>
   <nav><a href="#artists">Artists</a><a href="#workshops"><span class="long">Workshops &amp; Performance</span><span class="short">Workshops</span></a></nav>
 </header>
 
 <main id="top">
 <section class="hero">
-  <h1><span>Hypha</span><span>Farrington</span></h1>
+  <h1>Kēpos</h1>
   <div class="hero-meta"><span>Artist collective</span><span>18 artists &middot; 10 workshops &amp; performances</span></div>
+  <div class="strip">
+    <figure style="--ar:0.8000"><img src="img/allievi-1-800.jpg" width="800" height="1000" alt="Margherita Allievi" data-full="img/allievi-1-2000.jpg" fetchpriority="high" decoding="async"></figure>
+    <figure style="--ar:1.7937"><img src="img/ev-drill-2-800.jpg" width="800" height="446" alt="Drill (on the parade ground)" data-full="img/ev-drill-2-2000.jpg" fetchpriority="high" decoding="async"></figure>
+    <figure style="--ar:0.9988"><img src="img/drabot-2-800.jpg" width="800" height="801" alt="Monika Drabot — Light" data-full="img/drabot-2-2000.jpg" fetchpriority="high" decoding="async"></figure>
+    <figure style="--ar:1.5009"><img src="img/hadari-1-800.jpg" width="800" height="533" alt="Jonathan Hadari" data-full="img/hadari-1-2000.jpg" fetchpriority="high" decoding="async"></figure>
+    <figure style="--ar:1.5009"><img src="img/ev-va-late-800.jpg" width="800" height="533" alt="V&amp;A Late" data-full="img/ev-va-late-2000.jpg" fetchpriority="high" decoding="async"></figure>
+    <figure style="--ar:1.0944"><img src="img/wu-2-800.jpg" width="800" height="731" alt="Minghao Wu" data-full="img/wu-2-2000.jpg" fetchpriority="high" decoding="async"></figure>
+  </div>
 </section>
 
 <section class="sec" id="artists" aria-labelledby="artists-h">
@@ -162,6 +176,7 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
   <article class="entry" id="shir-daniel">
     <header class="entry-h">
       <h3>Shir Daniel</h3>
+      <p>Visual designer and image-maker telling stories through typography, illustration, animation and interactive work.</p>
     </header>
     <div class="pics pics-empty" aria-hidden="true"></div>
   </article>
@@ -170,10 +185,9 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
       <h3>Monika Drabot</h3>
       <p>Artist making interactive installations from everyday commodities, such as sugar, its price and politics.</p>
     </header>
-    <div class="pics" style="--sum:3.492">
+    <div class="pics" style="--sum:2.497">
       <figure style="--ar:1.4981"><img src="img/drabot-1-800.jpg" srcset="img/drabot-1-800.jpg 800w, img/drabot-1-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="534" alt="Monika Drabot — Ripple" data-full="img/drabot-1-2000.jpg" loading="lazy" decoding="async"></figure>
       <figure style="--ar:0.9988"><img src="img/drabot-2-800.jpg" srcset="img/drabot-2-800.jpg 800w, img/drabot-2-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="801" alt="Monika Drabot — Light" data-full="img/drabot-2-2000.jpg" loading="lazy" decoding="async"></figure>
-      <figure style="--ar:0.9950"><img src="img/drabot-3-800.jpg" srcset="img/drabot-3-800.jpg 800w, img/drabot-3-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="804" alt="Monika Drabot — Light" data-full="img/drabot-3-2000.jpg" loading="lazy" decoding="async"></figure>
     </div>
   </article>
   <article class="entry" id="eric-fei">
@@ -227,6 +241,7 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
   <article class="entry" id="netta-rabinovitch">
     <header class="entry-h">
       <h3>Netta Rabinovitch</h3>
+      <p>Artist whose pencil drawings expand into sound and installation, exploring translation, repetition, perception and time.</p>
     </header>
     <div class="pics" style="--sum:2.887">
       <figure style="--ar:1.5534"><img src="img/rabinovitch-1-800.jpg" srcset="img/rabinovitch-1-800.jpg 800w, img/rabinovitch-1-2000.jpg 2000w" sizes="(max-width: 800px) 100vw, 45vw" width="800" height="515" alt="Netta Rabinovitch" data-full="img/rabinovitch-1-2000.jpg" loading="lazy" decoding="async"></figure>
@@ -409,7 +424,7 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
 </section>
 </main>
 
-<footer class="foot"><span>Hypha Farrington</span><a href="#top">Back to top &uarr;</a></footer>
+<footer class="foot"><span>Kēpos</span><a href="#top">Back to top &uarr;</a></footer>
 
 <div class="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
   <img alt="">
@@ -420,7 +435,7 @@ figcaption { margin-top: 8px; font: 400 12px/1.4 var(--f-meta); color: var(--gre
 </div>
 <script>
 (function () {
-  var imgs = [].slice.call(document.querySelectorAll('.pics img'));
+  var imgs = [].slice.call(document.querySelectorAll('.strip img, .pics img'));
   var lb = document.querySelector('.lb'), big = lb.querySelector('img'), cap = lb.querySelector('.lb-cap'), cur = -1;
   function show(i) {
     cur = (i + imgs.length) % imgs.length;
