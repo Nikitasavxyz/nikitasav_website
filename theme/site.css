@@ -4,7 +4,7 @@
   /* 1 design pixel: the layout is fitted into the window by width (1024) and by height (620), like Readymag did.
      --zoom is the browser zoom, set by a small script in the page head, so that Cmd +/- still changes the size */
   --z: var(--zoom, 1);
-  --px: clamp(calc(0.78px * min(var(--z), 1)), min(calc(min(var(--z), 1.38) * 100vw / 1024), calc(var(--z) * 100vh / 620)), calc(2.4px * var(--z)));
+  --px: clamp(calc(0.78px * min(var(--z), 1)), min(calc(min(var(--z), 1.38) * 100vw / 1024), calc(var(--z) * 100vh / 620)), calc(1.9px * var(--z))); /* upper limit: on large monitors the page stops growing (column max ~1350px) */
   --fpx: max(var(--px), 0.95px);                  /* same for fonts, with a lower bound */
   --colw: calc(711 * var(--px));                  /* content column width */
   --cell: calc(var(--colw) / 47);                 /* one grid unit */
